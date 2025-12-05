@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import React from "react"
 import Router, { useParams, useRouter, useSearchParams } from "next/navigation"
 import axios from "axios"
@@ -9,9 +9,13 @@ export default function PasswordReset(){
     const [npass,setnpass] = useState("");
     const [cpass,setcpass] = useState("");
     const [err,seterr] = useState(false);
+    const [ntoken,settoken] = useState("");
+    useEffect(()=>{
+        const query = new URLSearchParams(window.location.search);
+        const t = query.get("token");
+        if (t) settoken(t);
+    },[])
     const router = useRouter();
-    const searchParams = useSearchParams();
-    const ntoken = searchParams.get("token");
     const change = async()=>{
         try {
             if(npass.length===0) return;
